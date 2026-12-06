@@ -1,9 +1,22 @@
 export default class Card {
-  constructor(data, templateSelector, handleImageClick) {
-    this._name = data.name;
+  constructor(
+    data,
+    templateSelector,
+    handleImageClick,
+    handleLikeCard,
+    handleDeleteCard,
+    currentUserId,
+  ) {
     this._link = data.link;
+    this._name = data.name;
+    this._isLiked = data.isLiked;
+    this._id = data._id;
+    this._owner = data.owner;
+    this._currentUserId = currentUserId;
+    this._handleLikeCard = handleLikeCard;
     this._templateSelector = templateSelector;
     this._handleImageClick = handleImageClick;
+    this._handleDeleteCard = handleDeleteCard;
   }
 
   _getTemplate() {
@@ -24,17 +37,33 @@ export default class Card {
     cardImage.src = this._link;
     cardImage.alt = this._name;
 
+    if (this._isLiked) {
+      this._element
+        .querySelector(".card__like-button")
+        .classList.add("card__like-button_is-active");
+    }
+
+    if (this._owner !== this._currentUserId) {
+      this._element.querySelector(".card__delete-button").remove();
+    }
+
     return this._element;
   }
 
   _handleLikeClick() {
-    this._element
-      .querySelector(".card__like-button")
-      .classList.toggle("card__like-button_is-active");
+    this._handleLikeCard(this);
+  }
+
+  setLikeStatus(isLiked) {
+    this._isLiked = isLiked;
+
+    const likeButton = this._element.querySelector(".card__like-button");
+
+    likeButton.classList.toggle("card__like-button_is-active", this._isLiked);
   }
 
   _handleDeleteClick() {
-    this._element.remove();
+    this._handleDeleteCard(this);
   }
 
   _setEventListeners() {
@@ -44,9 +73,12 @@ export default class Card {
     });
 
     const deleteButton = this._element.querySelector(".card__delete-button");
-    deleteButton.addEventListener("click", () => {
-      this._handleDeleteClick();
-    });
+
+    if (deleteButton) {
+      deleteButton.addEventListener("click", () => {
+        this._handleDeleteClick();
+      });
+    }
 
     const cardImage = this._element.querySelector(".card__image");
     cardImage.addEventListener("click", () => {

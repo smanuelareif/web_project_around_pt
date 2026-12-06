@@ -151,6 +151,47 @@
           <p class="popup__caption"></p>
         </div>
       </div>
+      <div class="popup" id="confirmation-popup">
+        <div class="popup__content">
+          <button
+            aria-label="Fechar pop-up"
+            class="popup__close"
+            type="button"
+          ></button>
+
+          <h3 class="popup__title">Tem certeza?</h3>
+
+          <form class="popup__form" id="confirmation-form">
+            <button class="button popup__button" type="submit">Sim</button>
+          </form>
+        </div>
+      </div>
+      <div class="popup" id="avatar-popup">
+        <div class="popup__content">
+          <button
+            aria-label="Fechar pop-up"
+            class="popup__close"
+            type="button"
+          ></button>
+
+          <h3 class="popup__title">Alterar foto de perfil</h3>
+
+          <form class="popup__form" id="avatar-form">
+            <label class="popup__field">
+              <input
+                class="popup__input"
+                id="avatar-link"
+                name="avatar"
+                placeholder="Link da imagem"
+                type="url"
+                required
+              />
+            </label>
+            <span class="popup__error" id="avatar-link-error"></span>
+            <button class="button popup__button" type="submit">Salvar</button>
+          </form>
+        </div>
+      </div>
     </div>
     <script type="module" src="page/index.js"></script>
   </body>

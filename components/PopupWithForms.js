@@ -24,7 +24,19 @@ export default class PopupWithForm extends Popup {
 
     this._form.addEventListener("submit", (evt) => {
       evt.preventDefault();
-      this._handleFormSubmit(this._getInputValues());
+
+      const submitButton = this._form.querySelector('button[type="submit"]');
+      const originalText = submitButton.textContent;
+
+      submitButton.textContent = "Salvando...";
+      submitButton.disabled = true;
+
+      Promise.resolve(this._handleFormSubmit(this._getInputValues())).finally(
+        () => {
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+        },
+      );
     });
   }
 
